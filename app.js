@@ -4,10 +4,18 @@ const port = 3000
 const mongoose = require('mongoose');
 app.use(express.urlencoded({extended:true}));
 const Mydata = require('./models/mydataschma');
+app.set('view engine', 'ejs');
+
 
 
 app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/views/home.html')
+  mydata=Mydata.find().then((data)=>{// to find all data in database
+    res.render('home',{title:'Home Page',mydata:data})
+  }).catch((e)=>{
+    console.log(e)
+  });
+  //
+
 })
 
 
