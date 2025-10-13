@@ -5,8 +5,23 @@ const mongoose = require('mongoose');
 app.use(express.urlencoded({extended:true}));
 const Mydata = require('./models/mydataschma');
 app.set('view engine', 'ejs');
+app.use(express.static('public'));
+
+// Auto refresh
+const path = require('path');
+const livereload = require('livereload');
+const liveReloadServer = livereload.createServer();
+liveReloadServer.watch(path.join(__dirname, 'public'));
 
 
+const connectLivereload = require('connect-livereload');
+app.use(connectLivereload());
+
+liveReloadServer.server.once("connection", () => {
+  setTimeout(() => {
+    liveReloadServer.refresh("/");
+  }, 100);
+});
 
 app.get('/', (req, res) => {
   mydata=Mydata.find().then((data)=>{// to find all data in database
