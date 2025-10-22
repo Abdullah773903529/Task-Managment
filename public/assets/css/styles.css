@@ -1,0 +1,137 @@
+/*
+  Task Management UIUX - Custom Styles
+  Palette: 
+    --tm-primary: #4F46E5;  (Indigo 600)
+    --tm-primary-700: #4338CA;
+    --tm-accent: #22C55E;   (Green 500)
+    --tm-warning: #F59E0B;  (Amber 500)
+    --tm-danger: #EF4444;   (Red 500)
+    --tm-bg: #0B1020;       (Deep navy)
+    --tm-surface: #111830;  (Navy surface)
+    --tm-surface-2: #0E1429; 
+    --tm-border: #1F2A44;
+    --tm-muted: #9AA7C7;
+    --tm-text: #E5EAF5;
+*/
+
+:root {
+  --tm-primary: #4F46E5;
+  --tm-primary-700: #4338CA;
+  --tm-accent: #22C55E;
+  --tm-warning: #F59E0B;
+  --tm-danger: #EF4444;
+  --tm-bg: #0B1020;
+  --tm-surface: #111830;
+  --tm-surface-2: #0E1429;
+  --tm-border: #1F2A44;
+  --tm-muted: #9AA7C7;
+  --tm-text: #E5EAF5;
+}
+
+/* Typography */
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--tm-text);
+  background: radial-gradient(1200px 800px at 20% -10%, #1a2350 0%, rgba(10, 16, 32, 0) 60%),
+              radial-gradient(1000px 600px at 110% 10%, #162044 0%, rgba(10, 16, 32, 0) 50%),
+              var(--tm-bg);
+}
+
+.tm-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.0) 100%), var(--tm-surface);
+  border: 1px solid var(--tm-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.tm-card-header {
+  border-bottom: 1px solid var(--tm-border);
+  background: transparent;
+}
+
+.tm-input.form-control, .tm-select.form-select, .tm-textarea.form-control {
+  background-color: var(--tm-surface-2);
+  border: 1px solid var(--tm-border);
+  color: var(--tm-text);
+}
+
+.tm-input:focus, .tm-select:focus, .tm-textarea:focus {
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+}
+
+.tm-btn-primary.btn {
+  background: linear-gradient(180deg, var(--tm-primary) 0%, var(--tm-primary-700) 100%);
+  border: 0;
+}
+.tm-btn-primary.btn:hover { filter: brightness(1.05); }
+
+.tm-badge-priority-high { background: rgba(239, 68, 68, 0.15); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.35); }
+.tm-badge-priority-medium { background: rgba(245, 158, 11, 0.15); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+.tm-badge-priority-low { background: rgba(34, 197, 94, 0.15); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.35); }
+
+.tm-navbar {
+  background: rgba(17, 24, 48, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--tm-border);
+}
+
+.tm-sidebar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.0) 100%), var(--tm-surface);
+  border-right: 1px solid var(--tm-border);
+}
+
+.tm-sidebar .nav-link {
+  color: var(--tm-muted);
+  border-radius: 10px;
+}
+.tm-sidebar .nav-link.active, .tm-sidebar .nav-link:hover {
+  color: var(--tm-text);
+  background: rgba(79, 70, 229, 0.1);
+}
+
+.tm-page-title {
+  color: var(--tm-text);
+}
+
+.table.tm-table {
+  color: var(--tm-text);
+}
+.tm-table thead th { border-bottom-color: var(--tm-border); color: var(--tm-muted); }
+.tm-table tbody td { border-bottom-color: rgba(255,255,255,0.06); }
+
+.modal-content.tm-modal {
+  background: var(--tm-surface);
+  border: 1px solid var(--tm-border);
+}
+
+.tm-link-muted { color: var(--tm-muted); }
+.tm-link-muted:hover { color: var(--tm-text); }
+
+.tm-section-gap { gap: 1rem; }
+
+/* Auth pages */
+.tm-auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.tm-auth-card {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Utilities */
+.text-muted-2 { color: var(--tm-muted) !important; }
+.border-soft { border-color: var(--tm-border) !important; }
+.bg-surface { background-color: var(--tm-surface) !important; }
+.bg-surface-2 { background-color: var(--tm-surface-2) !important; }
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+  .tm-sidebar { border-right: 0; border-bottom: 1px solid var(--tm-border); }
+}
+
+
