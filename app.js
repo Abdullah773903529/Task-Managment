@@ -3,7 +3,8 @@ const app = express();
 const port = 3000;
 const mongoose = require("mongoose");
 app.use(express.urlencoded({ extended: true }));
-const Mydata = require("./models/mydataschma");
+const TaskDB = require("./models/taskschma");
+const UserDB = require("./models/usersschma");
 app.set("view engine", "ejs");
 app.use(express.static("public"));
 
@@ -39,7 +40,15 @@ app.get("/dashboard.html", (req, res) => {
 });
 
 app.get("/users.html", (req, res) => {
-  res.render("users", {});
+ 
+  userdb = UserDB.find()
+  .then((data) => {
+    // to find all data in database
+    res.render("users", { usersdata: data });
+  })
+  .catch((e) => {
+    console.log(e);
+  });
 });
 
 app.get("/roles.html", (req, res) => {
@@ -80,13 +89,26 @@ mongoose
 
 
   
-app.post("/", (req, res) => {
-  console.log(req.body);
-  const mydata = new Mydata(req.body);
+app.post("/dashboard.html", (req, res) => {
+
+  const mydata = new TaskDB(req.body);
   mydata
     .save()
     .then(() => {
-      res.redirect("/");
+      res.redirect("/dashboard.html");
+    })
+    .catch((e) => {
+      console.log(e);
+    });
+});
+
+app.post("/users.html", (req, res) => {
+ 
+  const mydata = new UserDB(req.body);
+  mydata
+    .save()
+    .then(() => {
+      res.redirect("/users.html");
     })
     .catch((e) => {
       console.log(e);

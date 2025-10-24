@@ -83,49 +83,30 @@
                     <th>User</th>
                     <th>Email</th>
                     <th>Role</th>
-                    <th>Permissions</th>
+                    <th>Status</th>
                     <th class="text-end">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td><img src="https://i.pravatar.cc/28?img=2" class="rounded-circle me-2" width="24" height="24"> Priya Patel</td>
-                    <td>priya@example.com</td>
-                    <td><span class="badge text-bg-primary">Admin</span></td>
-                    <td>
-                      <span class="badge text-bg-secondary">Manage Users</span>
-                      <span class="badge text-bg-secondary">Manage Tasks</span>
-                    </td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteUserModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><img src="https://i.pravatar.cc/28?img=7" class="rounded-circle me-2" width="24" height="24"> Sam Lee</td>
-                    <td>sam@example.com</td>
-                    <td><span class="badge text-bg-success">Manager</span></td>
-                    <td>
-                      <span class="badge text-bg-secondary">Manage Tasks</span>
-                      <span class="badge text-bg-secondary">View Reports</span>
-                    </td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteUserModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><img src="https://i.pravatar.cc/28?img=10" class="rounded-circle me-2" width="24" height="24"> Dana Zhou</td>
-                    <td>dana@example.com</td>
-                    <td><span class="badge text-bg-info">Contributor</span></td>
-                    <td>
-                      <span class="badge text-bg-secondary">Create Tasks</span>
-                    </td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteUserModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
+                  <% usersdata.forEach(function(data){ %>
+                    <tr>
+                      <!-- <td><img src="https://i.pravatar.cc/28?img=2" class="rounded-circle me-2" width="24" height="24"> Priya Patel</td> -->
+                      <td><%= data.username %></td>
+                      <td><span class="badge text-bg-primary"><%= data.email %></span></td>
+                      <td>
+                        <span class="badge text-bg-secondary"><%= data.role %></span>
+                      </td>
+                      <td>
+                        <span class="badge text-bg-secondary"><%= data.status %></span>
+                      </td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-pencil"></i></button>
+                        <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteUserModal"><i class="bi bi-trash"></i></button>
+                      </td>
+                    </tr>
+                <% }) %>
+                
+                  
                 </tbody>
               </table>
             </div>
@@ -144,22 +125,22 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form class="row g-2">
-            <div class="col-md-6">
-              <label class="form-label">First name</label>
-              <input type="text" class="form-control tm-input">
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Last name</label>
-              <input type="text" class="form-control tm-input">
+          <form class="row g-2" action="/users.html" method="post">
+            <div class="col-12">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="username" class="form-control tm-input">
             </div>
             <div class="col-12">
               <label class="form-label">Email</label>
-              <input type="email" class="form-control tm-input">
+              <input type="email" name="email" class="form-control tm-input">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Password</label>
+              <input type="number" name="password" class="form-control tm-input">
             </div>
             <div class="col-md-6">
               <label class="form-label">Role</label>
-              <select class="form-select tm-select">
+              <select class="form-select tm-select" name="role">
                 <option>Admin</option>
                 <option>Manager</option>
                 <option>Contributor</option>
@@ -168,16 +149,17 @@
             </div>
             <div class="col-md-6">
               <label class="form-label">Status</label>
-              <select class="form-select tm-select">
+              <select class="form-select tm-select" name="status">
                 <option>Active</option>
                 <option>Suspended</option>
               </select>
             </div>
+            <button type="submit" class="btn tm-btn-primary">Save user</button>
           </form>
         </div>
         <div class="modal-footer">
           <button class="btn btn-outline-light border-soft" data-bs-dismiss="modal">Cancel</button>
-          <button class="btn tm-btn-primary">Save user</button>
+         
         </div>
       </div>
     </div>

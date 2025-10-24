@@ -11,196 +11,10 @@
 </head>
 <body>
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg tm-navbar sticky-top">
-    <div class="container-fluid px-3">
-      <button class="btn btn-outline-light border-soft d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
-        <i class="bi bi-list"></i>
-      </button>
-      <a class="navbar-brand ms-2" href="#">
-        <i class="bi bi-check2-square text-primary me-2"></i> Task Manager
-      </a>
-      <div class="ms-auto d-flex align-items-center gap-3">
-        <form class="d-none d-md-flex" role="search">
-          <input class="form-control tm-input" type="search" placeholder="Search tasks..." aria-label="Search">
-        </form>
-        <div class="dropdown">
-          <a class="d-flex align-items-center text-decoration-none" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-            <img src="https://i.pravatar.cc/40?img=3" alt="avatar" class="rounded-circle me-2" width="36" height="36">
-            <span>Alex Johnson</span>
-            <i class="bi bi-caret-down-fill ms-1 small"></i>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" href="#">Profile</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="login.html">Logout</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </nav>
+ <%- include('Components/navber.ejs') %>
 
   <!-- Sidebar (offcanvas on mobile) -->
-  <div class="offcanvas offcanvas-start tm-sidebar" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarLabel">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title" id="sidebarLabel">Navigation</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body p-3">
-      <nav class="nav flex-column gap-1">
-        <a class="nav-link active" aria-current="page" href="dashboard.html"><i class="bi bi-grid me-2"></i> Dashboard</a>
-        <a class="nav-link" href="users.html"><i class="bi bi-people me-2"></i> Users</a>
-        <a class="nav-link" href="roles.html"><i class="bi bi-shield-lock me-2"></i> Roles & Permissions</a>
-        <a class="nav-link" href="tasks.html"><i class="bi bi-list-check me-2"></i> Tasks</a>
-        <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i> Settings</a>
-        <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
-      </nav>
-    </div>
-  </div>
-
-  <div class="container-fluid">
-    <div class="row g-0">
-      <!-- Static sidebar on lg+ -->
-      <aside class="col-lg-2 col-xl-2 d-none d-lg-block vh-100 tm-sidebar p-3">
-        <nav class="nav flex-column gap-1">
-          <a class="nav-link active" href="dashboard.html"><i class="bi bi-grid me-2"></i> Dashboard</a>
-          <a class="nav-link" href="users.html"><i class="bi bi-people me-2"></i> Users</a>
-          <a class="nav-link" href="roles.html"><i class="bi bi-shield-lock me-2"></i> Roles & Permissions</a>
-          <a class="nav-link" href="tasks.html"><i class="bi bi-list-check me-2"></i> Tasks</a>
-          <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i> Settings</a>
-          <a class="nav-link" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
-        </nav>
-      </aside>
-
-      <!-- Main content -->
-      <main class="col-lg-10 col-xl-10 p-3 p-lg-4">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <h2 class="tm-page-title mb-0">Overview</h2>
-          <div class="d-flex gap-2">
-            <button class="btn btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#addTaskModal">
-              <i class="bi bi-plus-lg me-1"></i> New Task
-            </button>
-          </div>
-        </div>
-
-        <div class="row g-3 g-lg-4 mb-3">
-          <div class="col-md-4">
-            <div class="card tm-card p-3">
-              <div class="d-flex align-items-center justify-content-between">
-                <div>
-                  <div class="text-muted-2">Open Tasks</div>
-                  <div class="display-6 fw-bold">24</div>
-                </div>
-                <i class="bi bi-list-task fs-1 text-primary"></i>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card tm-card p-3">
-              <div class="d-flex align-items-center justify-content-between">
-                <div>
-                  <div class="text-muted-2">On Track</div>
-                  <div class="display-6 fw-bold text-success">18</div>
-                </div>
-                <i class="bi bi-rocket-takeoff fs-1 text-success"></i>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="card tm-card p-3">
-              <div class="d-flex align-items-center justify-content-between">
-                <div>
-                  <div class="text-muted-2">At Risk</div>
-                  <div class="display-6 fw-bold text-warning">6</div>
-                </div>
-                <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card tm-card">
-          <div class="card-header tm-card-header d-flex align-items-center justify-content-between">
-            <div class="fw-semibold">My Tasks</div>
-            <div class="d-flex gap-2">
-              <select class="form-select tm-select form-select-sm" style="width:auto">
-                <option>All</option>
-                <option>Open</option>
-                <option>In Progress</option>
-                <option>Completed</option>
-              </select>
-              <select class="form-select tm-select form-select-sm" style="width:auto">
-                <option>Any Priority</option>
-                <option>High</option>
-                <option>Medium</option>
-                <option>Low</option>
-              </select>
-            </div>
-          </div>
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table tm-table align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>Task</th>
-                    <th>Priority</th>
-                    <th>Status</th>
-                    <th>Due</th>
-                    <th>Assignee</th>
-                    <th class="text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <div class="fw-semibold">Redesign landing hero</div>
-                      <div class="small text-muted-2">Update illustration and headline copy</div>
-                    </td>
-                    <td><span class="badge tm-badge-priority-high">High</span></td>
-                    <td><span class="badge text-bg-secondary">In Progress</span></td>
-                    <td>Oct 20, 2025</td>
-                    <td><img src="https://i.pravatar.cc/28?img=5" class="rounded-circle me-1" width="24" height="24"> Priya</td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editTaskModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteTaskModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="fw-semibold">Implement role-based guard</div>
-                      <div class="small text-muted-2">Restrict admin routes</div>
-                    </td>
-                    <td><span class="badge tm-badge-priority-medium">Medium</span></td>
-                    <td><span class="badge text-bg-primary">Open</span></td>
-                    <td>Oct 25, 2025</td>
-                    <td><img src="https://i.pravatar.cc/28?img=8" class="rounded-circle me-1" width="24" height="24"> Sam</td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editTaskModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteTaskModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <div class="fw-semibold">QA test sprint 12</div>
-                      <div class="small text-muted-2">Regression suite</div>
-                    </td>
-                    <td><span class="badge tm-badge-priority-low">Low</span></td>
-                    <td><span class="badge text-bg-success">Completed</span></td>
-                    <td>Oct 10, 2025</td>
-                    <td><img src="https://i.pravatar.cc/28?img=11" class="rounded-circle me-1" width="24" height="24"> Dana</td>
-                    <td class="text-end">
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#editTaskModal"><i class="bi bi-pencil"></i></button>
-                      <button class="btn btn-sm btn-outline-light border-soft" data-bs-toggle="modal" data-bs-target="#deleteTaskModal"><i class="bi bi-trash"></i></button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
+ <%- include('Components/sidebar.ejs') %>
 
   <!-- Task Modals -->
   <div class="modal fade" id="addTaskModal" tabindex="-1" aria-hidden="true">
@@ -211,19 +25,21 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form>
+
+
+          <form action="/dashboard.html" method="post">
             <div class="mb-3">
               <label class="form-label">Title</label>
-              <input type="text" class="form-control tm-input" placeholder="Task title">
+              <input type="text" name="title" class="form-control tm-input" placeholder="Task title">
             </div>
             <div class="mb-3">
               <label class="form-label">Description</label>
-              <textarea class="form-control tm-input" rows="3" placeholder="Describe the task"></textarea>
+              <textarea class="form-control tm-input" name="discribtion" rows="3" placeholder="Describe the task"></textarea>
             </div>
             <div class="row g-2">
               <div class="col-md-6">
                 <label class="form-label">Priority</label>
-                <select class="form-select tm-select">
+                <select class="form-select tm-select" name="priority">
                   <option>High</option>
                   <option>Medium</option>
                   <option>Low</option>
@@ -231,11 +47,11 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label">Due date</label>
-                <input type="date" class="form-control tm-input">
+                <input type="date" name="due_date" class="form-control tm-input">
               </div>
               <div class="col-md-6">
                 <label class="form-label">Assignee</label>
-                <select class="form-select tm-select">
+                <select class="form-select tm-select" name="assignee">
                   <option>Alex Johnson</option>
                   <option>Priya</option>
                   <option>Sam</option>
@@ -244,7 +60,7 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label">Status</label>
-                <select class="form-select tm-select">
+                <select class="form-select tm-select" name="status">
                   <option>Open</option>
                   <option>In Progress</option>
                   <option>Blocked</option>
@@ -252,12 +68,12 @@
                 </select>
               </div>
             </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-outline-light border-soft" data-bs-dismiss="modal">Cancel</button>
-          <button class="btn tm-btn-primary">Save Task</button>
-        </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-light border-soft" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn tm-btn-primary">Save Task</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>

@@ -19,26 +19,25 @@
         </div>
         <div class="text-muted-2 mt-2">Start organizing your team’s work.</div>
       </div>
-      <form>
+      <form action="/users.html" method="post">
         <div class="mb-3">
           <label class="form-label">Full name</label>
-          <input type="text" class="form-control tm-input" placeholder="Jane Doe">
+          <input type="text" name="username" class="form-control tm-input" placeholder="Jane Doe">
         </div>
         <div class="mb-3">
           <label class="form-label">Email</label>
-          <input type="email" class="form-control tm-input" placeholder="name@example.com">
+          <input type="email" name="email" class="form-control tm-input" placeholder="name@example.com">
         </div>
         <div class="mb-3">
           <label class="form-label">Password</label>
-          <input type="password" class="form-control tm-input" placeholder="Create a strong password">
+          <input type="password" name="password" class="form-control tm-input" placeholder="Create a strong password">
         </div>
         <div class="mb-4">
           <label class="form-label">Confirm password</label>
           <input type="password" class="form-control tm-input" placeholder="Repeat password">
         </div>
         <div class="d-grid mb-3">
-          <a href="dashboard.html" class="btn tm-btn-primary btn-lg">Create account</a>
-        </div>
+          <button type="submit" class="btn btn-primary">Create account</button>
         <div class="text-center text-muted-2">Already have an account? <a href="login.html">Sign in</a></div>
       </form>
     </div>
