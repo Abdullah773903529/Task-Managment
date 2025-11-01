@@ -1,16 +1,17 @@
-const mongoose=require("mongoose");
-const Schema=mongoose.Schema;
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
 
-//difine schema
+// تعريف مخطط المهمة
 const Taskschema = new Schema({
-    title:String,
-    discribtion:String,
-    priority:String,
-    due_date:Date,
-    assignee:String,
-    status:String
+    title: { type: String, required: true },
+    description: { type: String },
+    priority: { type: String, enum: ["Low", "Medium", "High"], default: "Medium" },
+    due_date: { type: Date },
+    assignee: { type: Schema.Types.ObjectId, ref: "UserDB", required: true }, // ربط بالمستخدم
+    status: { type: String, enum: ["Pending", "In Progress", "Completed"], default: "Pending" }
 });
-//create model
-const TaskDB = mongoose.model('TaskDB',Taskschema);
-//export model
-module.exports=TaskDB;
+
+// إنشاء الموديل
+const TaskDB = mongoose.model('TaskDB', Taskschema);
+
+module.exports = TaskDB;

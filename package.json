@@ -3,19 +3,22 @@
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
-   "start": "node ./bin/www",
-   "watch": "nodemon --ext *"
+    "start": "node ./bin/www",
+    "watch": "nodemon --ext *"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "bcryptjs": "^3.0.2",
     "connect-livereload": "^0.6.1",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
+    "express-session": "^1.18.2",
     "livereload": "^0.10.3",
     "mongoose": "^8.19.1",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "validator": "^13.15.20"
   }
 }

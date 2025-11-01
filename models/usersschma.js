@@ -1,40 +1,40 @@
-const { status } = require('express/lib/response');
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
+const validator = require("validator");
+const bcrypt = require("bcryptjs");
 const Schema = mongoose.Schema;
 
-// define schema
 const Userschema = new Schema({
-    // username: String,
-    // email: String,
-    // password: String,
-    // status: String,
-    // role: String
-    username: {
-        type: String,
-        required: true, // اسم المستخدم مطلوب
-      },
-      email: {
-        type: String,
-        required: true, // البريد الإلكتروني مطلوب
-        unique: true,   // يجب أن يكون فريدًا
-      },
-      password: {
-        type: String,
-       
-      },
-      status: {
-        type: String,
-        default: "Active", // القيمة الافتراضية للحالة
-      },
-      role: {
-        type: String,
-        default: "User", // القيمة الافتراضية للدور
-      },
-
+  username: { type: String, required: true, trim: true },
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true,
+    validate: [validator.isEmail, "Invalid email"],
+  },
+  password: {
+    type: String,
+    required: true,
+    minlength: 6,
+    trim: true,
+    select: false,
+  },
+  status: { type: String, default: "Active" },
+  role: { type: String, default: "User" },
 });
 
-// create model
-const UserDB = mongoose.model('UserDB', Userschema);
-// export model
+// Hash password before saving
+Userschema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
+// Compare password
+Userschema.methods.comparePassword = async function (password) {
+  return await bcrypt.compare(password, this.password);
+};
+
+const UserDB = mongoose.model("UserDB", Userschema);
 module.exports = UserDB;
-    

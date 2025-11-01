@@ -27,7 +27,7 @@
         <div class="modal-body">
 
 
-          <form action="/dashboard.html" method="post">
+          <form action="/tasks/add" method="post">
             <div class="mb-3">
               <label class="form-label">Title</label>
               <input type="text" name="title" class="form-control tm-input" placeholder="Task title">
@@ -49,7 +49,7 @@
                 <label class="form-label">Due date</label>
                 <input type="date" name="due_date" class="form-control tm-input">
               </div>
-              <div class="col-md-6">
+              <!-- <div class="col-md-6">
                 <label class="form-label">Assignee</label>
                 <select class="form-select tm-select" name="assignee">
                   <option>Alex Johnson</option>
@@ -57,13 +57,12 @@
                   <option>Sam</option>
                   <option>Dana</option>
                 </select>
-              </div>
+              </div> -->
               <div class="col-md-6">
                 <label class="form-label">Status</label>
                 <select class="form-select tm-select" name="status">
-                  <option>Open</option>
+                  <option>Pending</option>
                   <option>In Progress</option>
-                  <option>Blocked</option>
                   <option>Completed</option>
                 </select>
               </div>
